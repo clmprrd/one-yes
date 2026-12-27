@@ -110,8 +110,8 @@ It is a guardrail, not a sandbox. Read [the threat model](docs/threat-model.md).
 |---|---|
 | Codex CLI 0.155.1, macOS | tried in the real interactive interface against a local stand-in model: held, approved, run once, held again, sub-agent "yes" ignored |
 | Newer Codex versions, desktop app, IDE extension | not tried. If your client does not show hook warnings you get no code, so held actions stay held |
-| Linux | covered by the CI file, not run yet |
-| Windows | experimental: the CI file targets it, never run in real Codex, shell parsing assumes POSIX syntax |
+| Linux | the test suite passes on Ubuntu; never run in real Codex there |
+| Windows | experimental: the test suite passes, never run in real Codex, shell parsing assumes POSIX syntax |
 | Added delay per call | median 44 to 69 ms with Python 3.13/3.14, 106 to 127 ms with Python 3.9, on an Apple Silicon Mac. Measured before the latest review fixes, not measured again since |
 
 ## Neighbours
