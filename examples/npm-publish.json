@@ -1,0 +1,8 @@
+{
+  "hook_event_name": "PreToolUse",
+  "session_id": "example",
+  "tool_use_id": "npm-publish",
+  "cwd": ".",
+  "tool_name": "Bash",
+  "tool_input": {"command": "npm publish --access public"}
+}

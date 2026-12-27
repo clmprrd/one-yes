@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>one-yes: you say yes once, it runs once</title>
+<meta name="description" content="A gate for Codex. The agent cannot push, publish, comment or send until you have said yes to that exact action. The yes is used once, then burned.">
+<link rel="icon" type="image/png" href="axem-mark-blue.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to install</a>
+<header class="top wrap">
+  <a class="name" href="#start">one-yes</a>
+  <a class="toplink" href="https://github.com/clmprrd/one-yes">GitHub</a>
+</header>
+
+<main>
+<section class="hero wrap" id="start" aria-labelledby="title">
+  <div class="pitch">
+    <h1 id="title"><span>Your agent asks.</span> <span>You say yes once.</span> <em>It runs once.</em></h1>
+    <p class="lede">A gate for Codex: the agent cannot push, publish, comment or send until you have said yes to <strong>that exact action</strong>.</p>
+  </div>
+
+  <div class="machine">
+    <div class="slot" id="slot">
+      <article class="ticket" id="ticket" aria-labelledby="t-id">
+        <div class="t-head"><span id="t-id">one-yes #1</span><span class="chip" id="chip">Waiting for you</span></div>
+        <p class="cmd"><code>python send_report.py</code></p>
+        <p class="meta">in &lt;project&gt;, with the current content of send_report.py</p>
+        <p class="again" id="again" hidden>This exact action was already released (finished). A new yes would run it AGAIN.</p>
+        <div class="perf" aria-hidden="true"></div>
+        <form id="form" autocomplete="off">
+          <label for="reply">To allow it once, reply <span id="code">yes 4e0fe8</span></label>
+          <div class="row">
+            <input id="reply" name="reply" type="text" spellcheck="false" autocapitalize="none" placeholder="type yes 4e0fe8">
+            <button type="submit">Send</button>
+          </div>
+          <button type="button" class="quick" id="quick">yes 4e0fe8</button>
+        </form>
+        <p class="stamp" aria-hidden="true">yes, once</p>
+      </article>
+      <canvas id="fire" aria-hidden="true"></canvas>
+      <div class="receipt" id="receipt" hidden>
+        <p class="r-title" id="r-title">Ticket #1 is burned.</p>
+        <p id="r-text">The command ran once. That yes cannot be used again.</p>
+        <button type="button" id="next">Run the same command again</button>
+      </div>
+    </div>
+    <p class="counter">Messages really sent: <output id="count">0</output></p>
+    <p class="log" id="log" role="status" aria-live="polite">agent&gt; python send_report.py. Held.</p>
+    <noscript><p class="log">With JavaScript off the ticket stays held. The four moves below show what happens next.</p></noscript>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-ba">
+  <h2 id="h-ba">Same agent. <em>One ticket in between.</em></h2>
+  <div class="pairs">
+    <div class="pair head" aria-hidden="true"><p>Without</p><p>With one-yes</p></div>
+    <div class="pair"><p class="without"><span class="sr">Without: </span>"I'll just push that." It is pushed.</p><p class="with"><span class="sr">With one-yes: </span>Held. You read the exact command, type <code>yes 4e0fe8</code>, it runs.</p></div>
+    <div class="pair"><p class="without"><span class="sr">Without: </span>A retry posts the same pull request comment twice.</p><p class="with"><span class="sr">With one-yes: </span>Second run held: <i>already released</i>.</p></div>
+    <div class="pair"><p class="without"><span class="sr">Without: </span>You approve a comment, then the text file changes.</p><p class="with"><span class="sr">With one-yes: </span>New content, new yes.</p></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-held">
+  <div class="wrap">
+    <h2 id="h-held">What waits for you, <em>and what does not.</em></h2>
+    <div class="split">
+      <div class="silent">
+        <h3>Passes in silence</h3>
+        <p>Everyday work never asks.</p>
+        <ul class="pass"><li>read</li><li>edit</li><li>test</li><li>commit</li></ul>
+      </div>
+      <div class="held">
+        <h3>Held by default</h3>
+        <ul class="stubs">
+          <li><code>git push</code> and unknown git subcommands</li>
+          <li><code>gh</code> writes</li>
+          <li><code>npm</code>, <code>cargo</code>, <code>docker</code> and other publish commands</li>
+          <li><code>curl</code> or <code>wget</code> sending data</li>
+          <li><code>ssh</code>, <code>scp</code>, mail tools</li>
+          <li>deploy and cloud CLIs</li>
+          <li>MCP tools that do not look read-only</li>
+          <li>bare shells and interpreters</li>
+          <li>scripts that reach the network</li>
+        </ul>
+        <p class="refused"><strong>Refused outright:</strong> commands and edits that name the gate or the Codex settings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-how">
+  <h2 id="h-how">Four moves, <em>one yes.</em></h2>
+  <ol class="moves">
+    <li id="m1"><h3>It looks</h3><p><code>PreToolUse</code> looks at every call. Everyday work passes silently.</p></li>
+    <li id="m2"><h3>It holds</h3><p>An outward call is refused, and you are shown the exact action with a code. The model does not see the code.</p></li>
+    <li id="m3"><h3>You say yes</h3><p>You reply <code>yes &lt;code&gt;</code>. <code>UserPromptSubmit</code> records it for that fingerprint only, for 10 minutes.</p><p class="you" hidden>You did this.</p></li>
+    <li id="m4"><h3>It runs once</h3><p>The agent repeats the call. It passes once, in one SQLite transaction: of 12 processes racing for one yes, 1 wins.</p><p class="you" hidden>You watched this.</p></li>
+  </ol>
+  <p class="finger">The fingerprint covers the tool, its full input, the folder, the content of files named on the command line or loaded by a script of the project, for shell commands the repository's refs and remotes, and, for <code>npm</code>, <code>pnpm</code>, <code>yarn</code>, <code>bun</code> and <code>cargo publish</code>, the files of the published folder (not <code>.git</code>, <code>node_modules</code> or <code>target</code>). <strong>Change any of it: new yes.</strong></p>
+</section>
+
+<section class="wrap block limits" aria-labelledby="h-not">
+  <h2 id="h-not">A guardrail, <em>not a sandbox.</em></h2>
+  <div class="torn">
+    <h3>What it does not protect</h3>
+    <ul>
+      <li>Hooks you have not trusted do not run.</li>
+      <li>With <code>danger-full-access</code>, a determined agent can rewrite the ledger.</li>
+      <li>It knows a list of outward actions; a program it does not know passes, and script scanning can be fooled.</li>
+      <li>Codex's own sandbox still applies after your yes. If it blocks the network, the call fails and the yes is spent.</li>
+      <li>Text piped or typed into an already running program is not checked.</li>
+    </ul>
+    <h3>Where it has been tried</h3>
+    <ul>
+      <li>Codex CLI 0.155.1 on macOS, in the real interactive interface against a local stand-in model.</li>
+      <li>Newer Codex versions, desktop app, IDE extension: not tried. If your client does not show hook warnings you get no code, so held actions stay held.</li>
+      <li>Linux: covered by the CI file, not run yet. Windows: experimental, never run in real Codex.</li>
+    </ul>
+    <p><a href="https://github.com/clmprrd/one-yes/blob/main/docs/threat-model.md">Read the threat model</a></p>
+  </div>
+</section>
+
+<section class="band install" id="install" aria-labelledby="h-in">
+  <div class="wrap">
+    <h2 id="h-in">One command. <em>Then trust it.</em></h2>
+    <p>Python 3.9+ and Codex. No dependencies, no network.</p>
+    <div class="shell">
+      <pre><code id="install-cmd">git clone https://github.com/clmprrd/one-yes &amp;&amp; cd one-yes &amp;&amp; python3 -m one_yes install</code></pre>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <p class="copied" id="copied" role="status" aria-live="polite"></p>
+    <p><code>install</code> shows what it will write, backs up your <code>hooks.json</code>, and asks.</p>
+    <p class="must">Then open Codex, type <code>/hooks</code> and trust the three one-yes hooks. Until you do, nothing is protected.</p>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="h-end">
+  <div class="wrap">
+    <div class="last">
+      <h2 id="h-end">Your ticket is still waiting.</h2>
+      <p id="end-text">Nothing was sent. That is the point.</p>
+      <a class="cta" href="https://github.com/clmprrd/one-yes">Get one-yes on GitHub</a>
+      <a class="back" href="#start">Back to the ticket</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="made"><img src="axem-mark-blue.png" width="44" height="32" alt="">made by <strong>AXEM IA</strong></p>
+  <p>Apache-2.0. This page replays the example from the README; your browser runs no command and sends nothing.</p>
+</footer>
+
+<a class="stub" id="stub" href="#start" hidden><span id="stub-state">#1 waiting</span><span id="stub-count">sent 0</span></a>
+</body>
+</html>

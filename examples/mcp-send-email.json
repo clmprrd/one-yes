@@ -1,0 +1,8 @@
+{
+  "hook_event_name": "PreToolUse",
+  "session_id": "example",
+  "tool_use_id": "mcp-send-email",
+  "cwd": ".",
+  "tool_name": "mcp__mail__send_email",
+  "tool_input": {"to": "someone@example.com", "subject": "Report", "body": "Here it is."}
+}

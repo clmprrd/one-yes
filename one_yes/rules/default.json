@@ -1,0 +1,70 @@
+{
+  "ttl_seconds": 600,
+  "ask_commands": [
+    "ssh", "scp", "sftp", "ftp", "nc", "ncat", "telnet", "socat",
+    "sendmail", "mail", "mailx", "mutt", "msmtp", "swaks",
+    "twine", "vercel", "netlify", "wrangler", "fly", "flyctl", "heroku", "firebase",
+    "aws", "gcloud", "az", "stripe", "osascript", "open", "crontab", "at", "launchctl", "systemctl",
+    "tmux", "screen",
+    "http", "https", "xh", "httpie", "rclone", "gsutil", "s3cmd", "surge", "glab", "hub",
+    "semantic-release", "goreleaser"
+  ],
+  "ask_subcommands": {
+    "npm": ["publish", "unpublish", "deprecate", "dist-tag", "owner", "access", "exec", "x"],
+    "pnpm": ["publish", "exec", "dlx"],
+    "yarn": ["publish", "npm", "dlx"],
+    "bun": ["publish", "x"],
+    "cargo": ["publish", "yank", "owner"],
+    "gem": ["push", "yank", "owner"],
+    "docker": ["push", "login", "--push"],
+    "podman": ["push", "login"],
+    "kubectl": ["apply", "delete", "create", "replace", "patch", "scale", "rollout", "exec", "cp", "drain"],
+    "helm": ["install", "upgrade", "uninstall", "rollback", "push"],
+    "terraform": ["apply", "destroy", "import"],
+    "poetry": ["publish"],
+    "uv": ["publish"],
+    "hatch": ["publish"],
+    "mvn": ["deploy"],
+    "gradle": ["publish"],
+    "gradlew": ["publish"],
+    "deno": ["publish"],
+    "jsr": ["publish"],
+    "lerna": ["publish"],
+    "changeset": ["publish"],
+    "dotnet": ["nuget"],
+    "pod": ["trunk"],
+    "dart": ["publish"],
+    "flutter": ["publish"],
+    "supabase": ["push", "deploy"],
+    "openssl": ["s_client"]
+  },
+  "safe_git": [
+    "add", "apply", "bisect", "blame", "branch", "cat-file", "checkout", "cherry-pick", "clean",
+    "clone", "commit", "describe", "diff", "fetch", "for-each-ref", "grep", "init", "log",
+    "ls-files", "ls-remote", "ls-tree", "merge", "merge-base", "mv", "pull", "rebase", "reflog",
+    "reset", "restore", "rev-list", "rev-parse", "revert", "rm", "shortlog", "show",
+    "show-ref", "stash", "status", "switch", "tag", "worktree", "help", "version"
+  ],
+  "safe_gh": [
+    "auth status", "browse", "help", "issue list", "issue status", "issue view", "pr checks",
+    "pr checkout", "pr diff", "pr list", "pr status", "pr view", "release list", "release view",
+    "repo clone", "repo view", "run list", "run view", "run watch", "search", "status",
+    "version", "workflow list", "workflow view"
+  ],
+  "safe_tools": [
+    "apply_patch", "update_plan", "view_image", "spawn_agent", "send_input", "send_message",
+    "followup_task", "wait", "wait_agent", "list_agents", "close_agent", "resume_agent",
+    "interrupt_agent", "request_user_input", "tool_search", "get_goal", "create_goal",
+    "update_goal", "list_mcp_resources", "list_mcp_resource_templates", "read_mcp_resource"
+  ],
+  "read_verbs": ["get", "list", "read", "search", "fetch", "find", "view", "show", "describe", "count", "lookup"],
+  "write_words": [
+    "send", "create", "update", "delete", "remove", "post", "publish", "push", "write", "add",
+    "set", "insert", "upload", "merge", "close", "reply", "comment", "forward", "share",
+    "invite", "cancel", "approve", "pay", "execute", "run", "move", "trash", "mark",
+    "schedule", "deploy", "submit", "transfer", "edit", "rename", "archive", "grant", "revoke",
+    "reset", "call", "trigger", "start", "stop", "apply", "accept", "decline", "reject", "react",
+    "follow", "subscribe", "refund", "charge", "buy", "book", "dispatch", "broadcast", "notify",
+    "patch", "put", "replace"
+  ]
+}

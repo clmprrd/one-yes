@@ -1,0 +1,8 @@
+{
+  "hook_event_name": "PreToolUse",
+  "session_id": "example",
+  "tool_use_id": "git-push",
+  "cwd": ".",
+  "tool_name": "Bash",
+  "tool_input": {"command": "git push origin main"}
+}

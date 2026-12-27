@@ -1,0 +1,8 @@
+{
+  "hook_event_name": "PreToolUse",
+  "session_id": "example",
+  "tool_use_id": "pr-comment",
+  "cwd": ".",
+  "tool_name": "Bash",
+  "tool_input": {"command": "gh pr comment 42 --body \"Fixed in the last commit.\""}
+}
